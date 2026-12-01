@@ -207,49 +207,63 @@
     <div class="wrap">
       <div class="section-head center">
         <p class="eyebrow reveal">Planos</p>
-        <h2 class="section-title reveal">Preço que cresce junto com você.</h2>
-        <p class="lead reveal">Comece grátis. Pague só pelo que usar conforme sua base cresce.</p>
+        <h2 class="section-title reveal">Monte o plano do seu tamanho.</h2>
+        <p class="lead reveal">Um núcleo completo pelo número de contratos, mais os módulos que você escolher. Sem taxa por transação.</p>
       </div>
-      <div class="plans">
-        <div class="plan reveal">
-          <h3>Essencial</h3>
-          <div class="price">R$ 49,90<small>/mês</small></div>
-          <div class="note">Para começar</div>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Até 100 contratos ativos</li>
-            <li><svg><use href="#i-check"/></svg>Contrato adicional: R$ 1,49</li>
-            <li><svg><use href="#i-check"/></svg>Cobrança boleto e cartão</li>
-            <li><svg><use href="#i-check"/></svg>Nota fiscal integrada</li>
-          </ul>
-          <a class="btn btn-outline btn-block" href="#">Assinar Essencial</a>
+      <form class="builder reveal" id="builder" onsubmit="return false">
+        <div class="b-main">
+          <fieldset class="b-step">
+            <legend><span>1</span>Quantos contratos ativos você tem?</legend>
+            <div class="tiers">
+              <label class="tier"><input type="radio" name="tier" value="50" data-price="39.90" data-extra="1.49"><span>até 50</span><small>R$ 39,90</small></label>
+              <label class="tier"><input type="radio" name="tier" value="100" data-price="59.90" data-extra="1.29" checked><span>até 100</span><small>R$ 59,90</small></label>
+              <label class="tier"><input type="radio" name="tier" value="300" data-price="129.90" data-extra="1.09"><span>até 300</span><small>R$ 129,90</small></label>
+              <label class="tier"><input type="radio" name="tier" value="500" data-price="189.90" data-extra="0.89"><span>até 500</span><small>R$ 189,90</small></label>
+              <label class="tier"><input type="radio" name="tier" value="1000" data-price="329.90" data-extra="0.79"><span>até 1.000</span><small>R$ 329,90</small></label>
+            </div>
+            <p class="b-hint">Passou da franquia? Nesta faixa, cada contrato adicional custa <b id="b-over">R$ 1,29</b>. Mais de 1.000 contratos: <a href="#contato">fale com vendas</a>.</p>
+          </fieldset>
+          <fieldset class="b-step">
+            <legend><span>2</span>Núcleo — incluso em qualquer tamanho</legend>
+            <ul class="core">
+              <li><svg><use href="#i-check"/></svg>Contratos e planos</li>
+              <li><svg><use href="#i-check"/></svg>Cobrança recorrente: boleto, Pix e cartão</li>
+              <li><svg><use href="#i-check"/></svg>Régua de cobrança com lembretes por e-mail</li>
+              <li><svg><use href="#i-check"/></svg>Seu gateway ou banco (Asaas, Cielo, GetNet)</li>
+              <li><svg><use href="#i-check"/></svg>Importação de clientes e contratos</li>
+              <li><svg><use href="#i-check"/></svg>E-commerce: página pública para o cliente contratar e pagar sozinho</li>
+            </ul>
+          </fieldset>
+          <fieldset class="b-step">
+            <legend><span>3</span>Adicione só os módulos que fizerem sentido</legend>
+            <div class="mods">
+              <label class="mod"><input type="checkbox" name="mod" value="nf" data-name="Nota fiscal" data-price="39.90"><span class="mod-box"><svg><use href="#i-check"/></svg></span><span class="mod-body"><b>Nota fiscal</b><small>Emissão de NF ligada à cobrança, sem retrabalho.</small></span><span class="mod-price">+ R$ 39,90</span></label>
+              <label class="mod"><input type="checkbox" name="mod" value="vendedor" data-name="Portal do vendedor" data-price="19.90"><span class="mod-box"><svg><use href="#i-check"/></svg></span><span class="mod-body"><b>Portal do vendedor</b><small>Link de indicação e controle de comissões por vendedor.</small></span><span class="mod-price">+ R$ 19,90</span></label>
+              <label class="mod"><input type="checkbox" name="mod" value="inteligencia" data-name="Inteligência" data-price="29.90"><span class="mod-box"><svg><use href="#i-check"/></svg></span><span class="mod-body"><b>Inteligência</b><small>Projeção de receita, churn e copiloto de insights.</small></span><span class="mod-price">+ R$ 29,90</span></label>
+              <div class="mod soon"><span class="mod-box"></span><span class="mod-body"><b>Financeiro <em>em breve</em></b><small>Contas a pagar e receber, DRE e fluxo de caixa.</small></span><span class="mod-price">—</span></div>
+            </div>
+            <p class="b-hint">Nota fiscal, Portal do vendedor e Inteligência juntos saem por <b>R$ 69,90</b> em vez de R$ 89,70.</p>
+          </fieldset>
+          <fieldset class="b-step">
+            <legend><span>4</span>Notificações por WhatsApp e SMS — pague por envio</legend>
+            <div class="mods">
+              <div class="use"><span class="mod-body"><b>WhatsApp</b><small>R$ 0,49 por notificação enviada.</small></span><label class="qty"><span>Envios/mês</span><input type="number" name="qty" min="0" step="1" value="0" inputmode="numeric" data-name="WhatsApp" data-price="0.49"></label></div>
+              <div class="use"><span class="mod-body"><b>SMS</b><small>R$ 0,09 por mensagem enviada.</small></span><label class="qty"><span>Envios/mês</span><input type="number" name="qty" min="0" step="1" value="0" inputmode="numeric" data-name="SMS" data-price="0.09"></label></div>
+              <div class="use"><span class="mod-body"><b>Seu próprio número de WhatsApp</b><small>Conexão do seu número pela API oficial, por R$ 99,90/mês. A ativação é feita com o nosso suporte.</small></span><a class="btn btn-outline btn-sm" href="#contato">Falar com o suporte</a></div>
+            </div>
+            <p class="b-hint">Sem envio, sem custo. Informe uma estimativa para ver o valor no resumo.</p>
+          </fieldset>
         </div>
-        <div class="plan pop reveal">
-          <span class="tag">Mais popular</span>
-          <h3>Pro</h3>
-          <div class="price">R$ 199,90<small>/mês</small></div>
-          <div class="note">Para escalar</div>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Até 500 contratos ativos</li>
-            <li><svg><use href="#i-check"/></svg>Contrato adicional: R$ 1,19</li>
-            <li><svg><use href="#i-check"/></svg>Tudo do Essencial</li>
-            <li><svg><use href="#i-check"/></svg>Portal do vendedor + comissões</li>
-          </ul>
-          <a class="btn btn-primary btn-block" href="#">Assinar Pro</a>
-        </div>
-        <div class="plan reveal">
-          <h3>Enterprise</h3>
-          <div class="price small">Sob consulta</div>
-          <div class="note">Acima de 500 contratos</div>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Volume e franquia negociados</li>
-            <li><svg><use href="#i-check"/></svg>Preço de contrato adicional reduzido</li>
-            <li><svg><use href="#i-check"/></svg>Suporte dedicado</li>
-            <li><svg><use href="#i-check"/></svg>Onboarding assistido</li>
-          </ul>
-          <a class="btn btn-outline btn-block" href="#contato">Falar com vendas</a>
-        </div>
-      </div>
-      <p class="trial-note">Todos começam com <b>3 dias grátis e até 10 contratos</b> — sem cartão. Ao fim, você escolhe um plano para continuar.</p>
+        <aside class="b-summary" aria-live="polite">
+          <p class="b-label">Seu plano</p>
+          <ul class="b-lines" id="b-lines"><li><span>Núcleo · até 100 contratos</span><b>R$ 59,90</b></li></ul>
+          <div class="b-total"><span>Total por mês</span><b id="b-total">R$ 59,90</b></div>
+          <p class="b-per" id="b-per">R$ 0,60 por contrato na franquia cheia</p>
+          <a class="btn btn-primary btn-block" href="#">Começar teste grátis <svg><use href="#i-arrow"/></svg></a>
+          <p class="b-note">3 dias grátis e até 10 contratos, sem cartão. As tarifas de boleto, Pix e cartão são as do seu gateway — o nfchat não cobra por transação.</p>
+          <div class="b-extra"><b>Recuperação de crédito</b><span>Add-on por resultado: R$ 19,90 de ativação + 10% do valor recuperado.</span></div>
+        </aside>
+      </form>
     </div>
   </section>
 
@@ -284,8 +298,11 @@
         <details open><summary>Como funciona o teste grátis?</summary><p>3 dias e até 10 contratos, sem cartão. Ao fim, você escolhe um plano para continuar — nada é cobrado sem você assinar.</p></details>
         <details><summary>Como eu recebo dos meus clientes?</summary><p>Pelos principais gateways e instituições bancárias (Asaas, Cielo, GetNet), com a sua própria conta: boleto, Pix ou cartão. O valor cai direto na sua conta.</p></details>
         <details><summary>Preciso de cartão para começar?</summary><p>Não. O teste não pede cartão; você só informa a forma de pagamento ao assinar.</p></details>
-        <details><summary>O que é "contrato adicional"?</summary><p>Acima da franquia do seu plano, cada contrato extra tem um valor unitário (R$ 1,49 no Essencial, R$ 1,19 no Pro).</p></details>
-        <details><summary>Emite nota fiscal?</summary><p>Sim, a emissão de NF é integrada à cobrança.</p></details>
+        <details><summary>O que é "contrato adicional"?</summary><p>Acima da franquia que você escolheu, cada contrato extra tem um valor unitário que cai conforme a faixa: de R$ 1,49 na de até 50 contratos a R$ 0,79 na de até 1.000. Se a base crescer de vez, vale subir de faixa.</p></details>
+        <details><summary>Posso mudar os módulos depois?</summary><p>Sim. Você liga e desliga módulos quando quiser e paga só pelos que estiverem ativos no mês.</p></details>
+        <details><summary>O nfchat cobra taxa por boleto ou Pix?</summary><p>Não. Você usa a sua própria conta no gateway ou banco e paga a ele as tarifas de transação. O nfchat cobra só a mensalidade do plano que você montou.</p></details>
+        <details><summary>Quanto custam as notificações?</summary><p>Lembretes por e-mail estão no núcleo. WhatsApp custa R$ 0,49 por notificação e SMS R$ 0,09 por mensagem, cobrados só pelo que for enviado. Se preferir disparar pelo seu próprio número de WhatsApp, a conexão pela API oficial custa R$ 99,90/mês e é ativada pelo nosso suporte.</p></details>
+        <details><summary>Emite nota fiscal?</summary><p>Sim. A nota fiscal é um módulo opcional (R$ 39,90/mês): ao ativar, a emissão fica integrada à cobrança.</p></details>
       </div>
     </div>
   </section>
